@@ -1,4 +1,5 @@
 pub mod hard_leet_1096;
+pub mod hard_leet_1203;
 pub mod hard_leet_1477;
 pub mod hard_leet_1569;
 pub mod hard_leet_1621;
