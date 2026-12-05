@@ -23,7 +23,11 @@ impl Solution {
         result
     }
 
-    pub fn successful_pairs(spells: Vec<i32>, mut potions: Vec<i32>, success: i64) -> Vec<i32> {
+    pub fn successful_pairs_old2(
+        spells: Vec<i32>,
+        mut potions: Vec<i32>,
+        success: i64,
+    ) -> Vec<i32> {
         potions.sort_unstable_by(|a, b| b.cmp(a));
         spells
             .into_iter()
@@ -32,6 +36,28 @@ impl Solution {
                 let need = (success + s - 1) / s; // Point : 不要把每次乘法都放進partition_point重算
                 let idx = potions.partition_point(|&p| p as i64 >= need);
                 (idx) as i32
+            })
+            .collect()
+    }
+
+    pub fn successful_pairs(spells: Vec<i32>, mut potions: Vec<i32>, success: i64) -> Vec<i32> {
+        potions.sort_unstable();
+        spells
+            .into_iter()
+            .map(|s| {
+                let s = s as i64;
+                let need = (success + s - 1) / s;
+                let mut left = 0;
+                let mut right = potions.len();
+                while left < right {
+                    let mid = left + (right - left) / 2;
+                    if (potions[mid] as i64) < need {
+                        left = mid + 1;
+                    } else {
+                        right = mid;
+                    }
+                }
+                (potions.len() - left) as i32
             })
             .collect()
     }
