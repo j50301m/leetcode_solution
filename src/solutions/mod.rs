@@ -268,6 +268,7 @@ pub mod leet_495;
 pub mod leet_51;
 pub mod leet_528;
 pub mod leet_531;
+pub mod leet_536;
 pub mod leet_547;
 pub mod leet_605;
 pub mod leet_611;
