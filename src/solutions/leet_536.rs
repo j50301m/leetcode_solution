@@ -21,7 +21,7 @@ impl TreeNode {
 use std::cell::RefCell;
 use std::rc::Rc;
 impl Solution {
-    pub fn str2tree(s: String) -> Option<Rc<RefCell<TreeNode>>> {
+    pub fn str2tree_dfs(s: String) -> Option<Rc<RefCell<TreeNode>>> {
         if s.is_empty() {
             return None;
         }
@@ -48,6 +48,48 @@ impl Solution {
         }
 
         Rc::new(RefCell::new(node))
+    }
+
+    pub fn str2tree(s: String) -> Option<Rc<RefCell<TreeNode>>> {
+        let bytes = s.as_bytes();
+
+        let mut parents = Vec::new();
+        let mut nodes = Vec::new();
+        let mut idx = 0usize;
+        while idx < bytes.len() {
+            match bytes[idx] {
+                b'(' => {
+                    parents.push(nodes.len() - 1);
+                    idx += 1;
+                }
+                b')' => {
+                    let node: TreeNode = nodes.pop().unwrap();
+                    let parent_idx = parents.pop().unwrap();
+                    let parent = &mut nodes[parent_idx];
+                    if parent.left == None {
+                        parent.left = Some(Rc::new(RefCell::new(node)));
+                    } else {
+                        parent.right = Some(Rc::new(RefCell::new(node)));
+                    }
+                    idx += 1;
+                }
+                _ => {
+                    let mut chars = Vec::new();
+                    while idx < bytes.len() && bytes[idx] != b'(' && bytes[idx] != b')' {
+                        chars.push(bytes[idx]);
+                        idx += 1;
+                    }
+                    let val = String::from_utf8(chars).unwrap().parse::<i32>().unwrap();
+                    nodes.push(TreeNode::new(val));
+                }
+            }
+        }
+
+        if let Some(root) = nodes.pop() {
+            return Some(Rc::new(RefCell::new(root)));
+        } else {
+            return None;
+        }
     }
 }
 
