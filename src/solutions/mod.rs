@@ -134,6 +134,7 @@ pub mod leet_2243;
 pub mod leet_2256;
 pub mod leet_2265;
 pub mod leet_2267;
+pub mod leet_2295;
 pub mod leet_23;
 pub mod leet_2300;
 pub mod leet_2301;
