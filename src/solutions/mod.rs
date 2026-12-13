@@ -102,6 +102,7 @@ pub mod leet_1762;
 pub mod leet_1764;
 pub mod leet_1802;
 pub mod leet_1807;
+pub mod leet_1844;
 pub mod leet_1870;
 pub mod leet_1882;
 pub mod leet_191;
