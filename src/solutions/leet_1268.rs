@@ -141,12 +141,6 @@ mod test {
             expected
         );
     }
-}
-
-// 第一個字元就斷了，後面的字元剛好在 root 底下存在，也不能算有找到
-#[cfg(test)]
-mod test_broken_prefix {
-    use super::*;
 
     #[test]
     fn broken_prefix() {
