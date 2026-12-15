@@ -113,6 +113,7 @@ pub mod leet_1963;
 pub mod leet_1979;
 pub mod leet_198;
 pub mod leet_199;
+pub mod leet_1992;
 pub mod leet_20;
 pub mod leet_2029;
 pub mod leet_2058;
