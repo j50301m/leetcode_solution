@@ -1,11 +1,12 @@
-pub mod hard_1235;
 pub mod hard_leet_1096;
 pub mod hard_leet_1192;
 pub mod hard_leet_1203;
+pub mod hard_leet_1235;
 pub mod hard_leet_1477;
 pub mod hard_leet_1569;
 pub mod hard_leet_1621;
 pub mod hard_leet_1872;
+pub mod hard_leet_2060;
 pub mod hard_leet_2088;
 pub mod hard_leet_2213;
 pub mod hard_leet_2355;
