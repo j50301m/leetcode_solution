@@ -20,6 +20,7 @@ pub mod hard_leet_3500;
 pub mod hard_leet_3501;
 pub mod hard_leet_3505;
 pub mod hard_leet_3524;
+pub mod hard_leet_3530;
 pub mod hard_leet_3841;
 pub mod hard_leet_3934;
 pub mod hard_leet_3947;
