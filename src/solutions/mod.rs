@@ -29,6 +29,7 @@ pub mod hard_leet_4;
 pub mod hard_leet_4094;
 pub mod hard_leet_753;
 pub mod hard_leet_790;
+pub mod hard_leet_864;
 pub mod hard_leet_887;
 pub mod leet_1;
 pub mod leet_1003;
